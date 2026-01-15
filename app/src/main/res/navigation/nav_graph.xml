@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/splashFragment">
+
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.example.bacaid2.ui.splash.SplashFragment"
+        android:label="Splash"
+        tools:layout="@layout/fragment_splash">
+        <action
+            android:id="@+id/action_splashFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.bacaid2.ui.login.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.example.bacaid2.ui.register.RegisterFragment"
+        android:label="Register"
+        tools:layout="@layout/fragment_register">
+        <action
+            android:id="@+id/action_registerFragment_to_loginFragment"
+            app:destination="@id/loginFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.bacaid2.ui.home.HomeFragment"
+        android:label="Home"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_homeFragment_to_detailBukuFragment"
+            app:destination="@id/detailBukuFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/bukuFragment"
+        android:name="com.example.bacaid2.ui.buku.ManageBukuFragment"
+        android:label="Manage Buku"
+        tools:layout="@layout/fragment_manage_buku">
+        <action
+            android:id="@+id/action_manageBukuFragment_to_formBukuFragment"
+            app:destination="@id/formBukuFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/peminjamanFragment"
+        android:name="com.example.bacaid2.ui.peminjaman.PeminjamanFragment"
+        android:label="Peminjaman" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.bacaid2.ui.profile.ProfileFragment"
+        android:label="Profile"
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@+id/action_profileFragment_to_editProfileFragment"
+            app:destination="@id/editProfileFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/editProfileFragment"
+        android:name="com.example.bacaid2.ui.profile.EditProfileFragment"
+        android:label="Edit Profile"
+        tools:layout="@layout/fragment_edit_profile" />
+
+    <fragment
+        android:id="@+id/detailBukuFragment"
+        android:name="com.example.bacaid2.ui.detail.DetailBukuFragment"
+        android:label="Detail Buku"
+        tools:layout="@layout/fragment_detail_buku" />
+
+    <fragment
+        android:id="@+id/formBukuFragment"
+        android:name="com.example.bacaid2.ui.form.FormBukuFragment"
+        android:label="Form Buku"
+        tools:layout="@layout/fragment_form_buku" />
+
+</navigation>
